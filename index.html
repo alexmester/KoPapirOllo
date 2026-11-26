@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kő Papír Olló</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="java.js" defer></script>
+</head>
+
+<body>
+
+    <div class="main">
+
+        <h1>Kő - Papír - Olló</h1>
+
+       
+
+        <div id="nevBekeres">
+
+            <h2>Játékos adatai</h2>
+
+            <input type="text" id="jatekosNev" placeholder="Játékos neve">
+
+            <input type="email" id="email" placeholder="E-mail cím">
+
+            <button onclick="nevMentes()">Indítás</button>
+
+        </div>
+
+
+   
+
+        <div id="jatek" style="display: none;">
+
+            <h2>Válassz!</h2>
+
+            <div class="kepek">
+
+                <img class="jatekos-valasztas"
+                     src="/fotok/ko.png"
+                     alt="Kő"
+                     onclick="jatekFuttat('ko')">
+
+                <img class="jatekos-valasztas"
+                     src="/fotok/papir.png"
+                     alt="Papír"
+                     onclick="jatekFuttat('papir')">
+
+                <img class="jatekos-valasztas"
+                     src="/fotok/ollo.png"
+                     alt="Olló"
+                     onclick="jatekFuttat('ollo')">
+
+            </div>
+
+
+            <h2>Gép választása</h2>
+
+            <div class="kepek">
+
+                <img id="gepValasztasKep"
+                     src="/fotok/ko.png"
+                     alt="Gép választása">
+
+                   
+
+                     
+
+            </div>
+
+
+            <h1>Eredmény:</h1>
+
+            <h3 id="eredmeny"></h3>
+
+            <h3 id="jatekosNevKiir"></h3>
+
+            <h3 id="tePontod">0</h3>
+
+            <h3>Gép pontja</h3>
+
+            <h3 id="gepPontja">0</h3>
+
+            <h2 id="vegsoEredmeny"></h2>
+
+            <button onclick="ujrakezdes()">Újrakezdés</button>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
