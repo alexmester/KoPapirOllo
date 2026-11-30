@@ -1,13 +1,13 @@
 
 let jatekosNev = "";
 
-// Játékos adatainak ellenőrzése
+// Jatékos adatainak ellenorzése
 function nevMentes() {
 
     let nev = document.getElementById("jatekosNev").value;
     let email = document.getElementById("email").value;
 
-    // Név ellenőrzése
+    // Nev ellenorzése
     let nevMinta = /^[a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ]{4,20}$/;
 
     if (!nevMinta.test(nev)) {
@@ -39,7 +39,7 @@ function jatekFuttat(elem) {
     let jatekosPont = Number(document.getElementById("tePontod").textContent);
     let gepPont = Number(document.getElementById("gepPontja").textContent);
 
-    // Ha valaki elérte a 10 pontot, vége a játéknak
+    // Ha valaki elérte a 10 pontot, vege a jatéknak
     if (jatekosPont == 10 || gepPont == 10) {
         return;
     }
@@ -49,7 +49,7 @@ function jatekFuttat(elem) {
         kep.classList.remove("kivalasztott");
     });
 
-    // Kiválasztott kép piros kerete
+    // Kiválasztott kep piros kerete
     const kepek = document.querySelectorAll(".jatekos-valasztas");
 
     kepek.forEach(kep => {
@@ -95,7 +95,7 @@ function jatekFuttat(elem) {
         document.getElementById("gepPontja").textContent = gepPont;
     }
 
-    // Megnézük ki nyert
+    // Megnezük ki nyert
     if (jatekosPont == 10) {
         document.getElementById("vegsoEredmeny").textContent =
             "Gratulálok " + jatekosNev + "! Megnyerted a játékot!";
@@ -107,7 +107,7 @@ function jatekFuttat(elem) {
 }
 
 
-// Újrakezdes
+// ujrakezdes
 function ujrakezdes() {
 
     document.getElementById("tePontod").textContent = 0;
@@ -119,7 +119,7 @@ function ujrakezdes() {
     document.getElementById("gepValasztasKep").src =
         "/fotok/ko.png";
 
-    // Kijelölések törlése
+    // Kijeloolések törlése
     document.querySelectorAll(".jatekos-valasztas").forEach(kep => {
         kep.classList.remove("kivalasztott");
     });
