@@ -1,45 +1,42 @@
 
-let jatekosNev = "";
 
-// Jatékos adatainak ellenorzése
+
+
 function nevMentes() {
-
     let nev = document.getElementById("jatekosNev").value;
     let email = document.getElementById("email").value;
 
-    // Nev ellenorzése
+    document.getElementById("hibaUzenet").textContent = "";
+
     let nevMinta = /^[a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ]{4,20}$/;
-
-    if (!nevMinta.test(nev)) {
-        alert("A név csak betűket tartalmazhat és 4-20 karakter legyen!");
-        return;
-    }
-
-    // email ellenőrzése
     let emailMinta = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!emailMinta.test(email)) {
-        alert("Hibás e-mail cím!");
-        return;
+    if (!nevMinta.test(nev)) {
+        document.getElementById("hibaUzenet").textContent =
+            "A név csak betűket tartalmazhat és 4-20 karakter legyen!";
     }
+    else if (!emailMinta.test(email)) {
+        document.getElementById("hibaUzenet").textContent =
+            "Hibás e-mail cím!";
+    }
+    else {
+        jatekosNev = nev;
 
-    jatekosNev = nev;
+        document.getElementById("jatekosNevKiir").textContent =
+            jatekosNev + " pontja";
 
-    document.getElementById("jatekosNevKiir").textContent =
-        jatekosNev + " pontja";
-
-    document.getElementById("nevBekeres").style.display = "none";
-    document.getElementById("jatek").style.display = "block";
+        document.getElementById("nevBekeres").style.display = "none";
+        document.getElementById("jatek").style.display = "block";
+    }
 }
 
-
-// Játék futtatása
+// Jatek futtatasa
 function jatekFuttat(elem) {
 
     let jatekosPont = Number(document.getElementById("tePontod").textContent);
     let gepPont = Number(document.getElementById("gepPontja").textContent);
 
-    // Ha valaki elérte a 10 pontot, vege a jatéknak
+    // 10 pontnal vége a játéknak
     if (jatekosPont == 10 || gepPont == 10) {
         return;
     }
@@ -49,7 +46,7 @@ function jatekFuttat(elem) {
         kep.classList.remove("kivalasztott");
     });
 
-    // Kiválasztott kep piros kerete
+    // piros kerete
     const kepek = document.querySelectorAll(".jatekos-valasztas");
 
     kepek.forEach(kep => {
@@ -58,7 +55,7 @@ function jatekFuttat(elem) {
         }
     });
 
-    // Gép választása
+    // Gép valaszt
     let valasztasok = ["ko", "papir", "ollo"];
     let gepValasztas = valasztasok[Math.floor(Math.random() * 3)];
 
