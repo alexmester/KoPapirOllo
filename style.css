@@ -10,7 +10,7 @@ body {
     padding: 24px 16px;
 }
 
-.main {
+.fo-doboz {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -77,10 +77,12 @@ button:hover {
     border-radius: 6px;
     cursor: pointer;
 }
+
 .jatekos-valasztas.kivalasztott {
     outline: 3px solid red;
     outline-offset: 2px;
 }
+
 #gepPontja,
 #tePontod {
     color: red;
@@ -91,13 +93,18 @@ button:hover {
     margin: 10px 0;
 }
 
+#gyozelmek {
+    color: green;
+    margin: 5px 0;
+}
+
 @media (max-width: 480px) {
 
     body {
         padding: 12px;
     }
 
-    .main {
+    .fo-doboz {
         gap: 8px;
         padding: 20px 14px;
     }
@@ -124,7 +131,7 @@ button:hover {
 
 @media (max-width: 340px) {
 
-    .main {
+    .fo-doboz {
         padding-right: 10px;
         padding-left: 10px;
     }

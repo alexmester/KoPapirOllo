@@ -5,78 +5,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Kő Papír Olló</title>
+
     <link rel="stylesheet" href="style.css">
     <script src="java.js" defer></script>
 </head>
 
 <body>
 
-    <div class="main">
+    <div class="fo-doboz">
 
         <h1>Kő - Papír - Olló</h1>
 
-       
 
+        <!-- Regisztracio es bejelentkezes -->
         <div id="nevBekeres">
 
-            <h2>Játékos adatai</h2>
+            <h2>Jatekos adatai</h2>
 
-            <input type="text" id="jatekosNev" placeholder="Játékos neve">
+            <input type="text" id="jatekosNev" placeholder="Jatekos neve">
 
-            <input type="email" id="email" placeholder="E-mail cím">
+            <input type="email" id="email" placeholder="E-mail cim">
 
             <p id="hibaUzenet"></p>
 
+            <button onclick="regisztracio()">Regisztracio</button>
 
-
-            <button onclick="nevMentes()">Indítás</button>
+            <button onclick="bejelentkezes()">Bejelentkezes</button>
 
         </div>
 
 
-   
-
+        <!-- Jatek -->
         <div id="jatek" style="display: none;">
 
-            <h2>Válassz!</h2>
+            <h2>Valassz!</h2>
 
             <div class="kepek">
 
                 <img class="jatekos-valasztas"
                      src="/fotok/ko.png"
-                     alt="Kő"
+                     alt="Ko"
                      onclick="jatekFuttat('ko')">
 
                 <img class="jatekos-valasztas"
                      src="/fotok/papir.png"
-                     alt="Papír"
+                     alt="Papir"
                      onclick="jatekFuttat('papir')">
 
                 <img class="jatekos-valasztas"
                      src="/fotok/ollo.png"
-                     alt="Olló"
+                     alt="Ollo"
                      onclick="jatekFuttat('ollo')">
 
             </div>
 
 
-            <h2>Gép választása</h2>
+            <h2>Gep valasztasa</h2>
 
             <div class="kepek">
 
                 <img id="gepValasztasKep"
                      src="/fotok/ko.png"
-                     alt="Gép választása">
-
-                   
-
-                     
+                     alt="Gep valasztasa">
 
             </div>
 
 
-            <h1>Eredmény:</h1>
+            <h1>Eredmeny:</h1>
 
             <h3 id="eredmeny"></h3>
 
@@ -84,17 +81,22 @@
 
             <h3 id="tePontod">0</h3>
 
-            <h3>Gép pontja</h3>
+            <h3>Gep pontja</h3>
 
             <h3 id="gepPontja">0</h3>
 
             <h2 id="vegsoEredmeny"></h2>
 
-            <button onclick="ujrakezdes()">Újrakezdés</button>
+            <h3 id="gyozelmek">Gyozelmek szama: 0</h3>
+           
+            <p id="veresegek">Veresegek szama: 0</p>
+
+            <button onclick="ujrakezdes()">Ujrakezdes</button>
 
         </div>
 
     </div>
 
 </body>
+
 </html>

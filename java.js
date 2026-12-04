@@ -1,123 +1,309 @@
 
-
-
-
-function nevMentes() {
-    let nev = document.getElementById("jatekosNev").value;
-    let email = document.getElementById("email").value;
-
-    document.getElementById("hibaUzenet").textContent = "";
-
-    let nevMinta = /^[a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ]{4,20}$/;
-    let emailMinta = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!nevMinta.test(nev)) {
-        document.getElementById("hibaUzenet").textContent =
-            "A név csak betűket tartalmazhat és 4-20 karakter legyen!";
+// Felhasznalok tombje
+let felhasznalok = [
+    {
+        nev: "superadmin",
+        email: "superadmin@admin.hu",
+        nyeresSzam: 0,
+        veresegSzam: 0
     }
-    else if (!emailMinta.test(email)) {
+];
+
+let jatekosNev = "";
+let bejelentkezettFelhasznalo = 0;
+
+
+// Regisztracio
+function regisztracio() {
+
+    try {
+
+        let nev = document.getElementById("jatekosNev").value;
+        let email = document.getElementById("email").value;
+
+        document.getElementById("hibaUzenet").textContent = "";
+        document.getElementById("hibaUzenet").style.color = "red";
+
+        // Nev ellenorzese
+        if (nev.length < 4 || nev.length > 20) {
+            throw "A nev 4-20 karakter legyen!";
+        }
+
+        if (!/^[a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ]+$/.test(nev)) {
+            throw "A nev csak betuket tartalmazhat!";
+        }
+
+        // Email ellenorzese
+        if (!email.includes("@") || !email.includes(".")) {
+            throw "Hibas email cim!";
+        }
+
+        let foglalt = false;
+
+        // Megnezzuk, hogy foglalt-e a nev vagy az email
+        for (let i = 0; i < felhasznalok.length; i++) {
+
+            if (felhasznalok[i].nev == nev ||
+                felhasznalok[i].email == email) {
+
+                foglalt = true;
+
+            }
+        }
+
+        if (foglalt == true) {
+            throw "Ez a nev vagy email mar foglalt!";
+        }
+
+        // Uj felhasznalo hozzaadasa
+        felhasznalok.push({
+            nev: nev,
+            email: email,
+            nyeresSzam: 0,
+            veresegSzam:0,
+            
+        });
+
+        document.getElementById("hibaUzenet").style.color = "green";
+
         document.getElementById("hibaUzenet").textContent =
-            "Hibás e-mail cím!";
+            "Sikeres regisztracio! Most mar bejelentkezhetsz.";
+
     }
-    else {
+    catch (hiba) {
+
+        document.getElementById("hibaUzenet").style.color = "red";
+
+        document.getElementById("hibaUzenet").textContent = hiba;
+
+    }
+}
+
+
+// Bejelentkezes
+function bejelentkezes() {
+
+    try {
+
+        let nev = document.getElementById("jatekosNev").value;
+        let email = document.getElementById("email").value;
+
+        document.getElementById("hibaUzenet").textContent = "";
+        document.getElementById("hibaUzenet").style.color = "red";
+
+        if (nev == "" || email == "") {
+            throw "Minden mezot ki kell tolteni!";
+        }
+
+        let talalt = false;
+
+        // Felhasznalo keresese
+        for (let i = 0; i < felhasznalok.length; i++) {
+
+            if (felhasznalok[i].nev == nev &&
+                felhasznalok[i].email == email) {
+
+                talalt = true;
+                bejelentkezettFelhasznalo = i;
+
+            }
+        }
+
+        if (talalt == false) {
+            throw "Nincs ilyen felhasznalo! Eloszor regisztralj!";
+        }
+
         jatekosNev = nev;
 
         document.getElementById("jatekosNevKiir").textContent =
             jatekosNev + " pontja";
 
+        // Gyozelmek kiirasa
+        document.getElementById("gyozelmek").textContent =
+            "Gyozelmek szama: " +
+            felhasznalok[bejelentkezettFelhasznalo].nyeresSzam;
+
+        // Veresegek kiirasa
+        document.getElementById("veresegek").textContent =
+            "Veresegek szama: " +
+            felhasznalok[bejelentkezettFelhasznalo].nyeresSzam
+
         document.getElementById("nevBekeres").style.display = "none";
         document.getElementById("jatek").style.display = "block";
+
+    }
+    catch (hiba) {
+
+        document.getElementById("hibaUzenet").style.color = "red";
+
+        document.getElementById("hibaUzenet").textContent = hiba;
+
     }
 }
+
 
 // Jatek futtatasa
 function jatekFuttat(elem) {
 
-    let jatekosPont = Number(document.getElementById("tePontod").textContent);
-    let gepPont = Number(document.getElementById("gepPontja").textContent);
+    try {
 
-    // 10 pontnal vége a játéknak
-    if (jatekosPont == 10 || gepPont == 10) {
-        return;
-    }
+        let jatekosPont = Number(document.getElementById("tePontod").textContent);
+        let gepPont = Number(document.getElementById("gepPontja").textContent);
 
-    // Előző cucok törlése
-    document.querySelectorAll(".jatekos-valasztas").forEach(kep => {
-        kep.classList.remove("kivalasztott");
-    });
-
-    // piros kerete
-    const kepek = document.querySelectorAll(".jatekos-valasztas");
-
-    kepek.forEach(kep => {
-        if (kep.getAttribute("onclick").includes(elem)) {
-            kep.classList.add("kivalasztott");
+        // Ha valaki elerte a 10 pontot, vege a jateknak
+        if (jatekosPont == 10 || gepPont == 10) {
+            throw "A jatek mar veget ert! Kezdj uj jatekot!";
         }
-    });
 
-    // Gép valaszt
-    let valasztasok = ["ko", "papir", "ollo"];
-    let gepValasztas = valasztasok[Math.floor(Math.random() * 3)];
+        // Korabbi kijelolesek torlese
+        let kepek = document.getElementsByClassName("jatekos-valasztas");
 
-    // Gép képének megváltoztatása
-    document.getElementById("gepValasztasKep").src =
-        "/fotok/" + gepValasztas + ".png";
+        for (let i = 0; i < kepek.length; i++) {
+            kepek[i].classList.remove("kivalasztott");
+        }
 
-    let eredmeny = "";
+        // Jatekos valasztasanak kijelolese
+        if (elem == "ko") {
+            kepek[0].classList.add("kivalasztott");
+        }
+        else if (elem == "papir") {
+            kepek[1].classList.add("kivalasztott");
+        }
+        else if (elem == "ollo") {
+            kepek[2].classList.add("kivalasztott");
+        }
+        else {
+            throw "Ervenytelen valasztas!";
+        }
 
-    // Eredmény kiszamítáasa
-    if (elem == gepValasztas) {
-        eredmeny = "Döntetlen!";
+        // Gep veletlenszeru valasztasa
+        let szam = Math.floor(Math.random() * 3);
+
+        let gepValasztas = "";
+
+        if (szam == 0) {
+            gepValasztas = "ko";
+        }
+        else if (szam == 1) {
+            gepValasztas = "papir";
+        }
+        else {
+            gepValasztas = "ollo";
+        }
+
+        document.getElementById("gepValasztasKep").src =
+            "/fotok/" + gepValasztas + ".png";
+
+        let eredmeny = "";
+
+        // Gyoztes meghatarozasa
+        if (elem == gepValasztas) {
+
+            eredmeny = "Dontetlen!";
+
+        }
+        else if (elem == "ko" && gepValasztas == "ollo") {
+
+            eredmeny = "Nyertel!";
+
+        }
+        else if (elem == "papir" && gepValasztas == "ko") {
+
+            eredmeny = "Nyertel!";
+
+        }
+        else if (elem == "ollo" && gepValasztas == "papir") {
+
+            eredmeny = "Nyertel!";
+
+        }
+        else {
+
+            eredmeny = "Vesztettel!";
+
+        }
+
+        document.getElementById("eredmeny").textContent = eredmeny;
+
+        // Pontok novelese
+        if (eredmeny == "Nyertel!") {
+
+            jatekosPont++;
+
+            document.getElementById("tePontod").textContent = jatekosPont;
+
+        }
+        else if (eredmeny == "Vesztettel!") {
+
+            gepPont++;
+
+            document.getElementById("gepPontja").textContent = gepPont;
+
+        }
+
+        // Jatek vege
+        if (jatekosPont == 10) {
+
+            document.getElementById("vegsoEredmeny").textContent =
+                "Gratulalok " + jatekosNev + "! Megnyerted a jatekot!";
+
+            // Gyozelmek szamanak novelese
+            felhasznalok[bejelentkezettFelhasznalo].nyeresSzam++;
+
+            document.getElementById("gyozelmek").textContent =
+                "Gyozelmek szama: " +
+                felhasznalok[bejelentkezettFelhasznalo].nyeresSzam;
+
+        }
+        else if (gepPont == 10) {
+
+            document.getElementById("vegsoEredmeny").textContent =
+                "A gep nyert!";
+
+            // Veresegek szamanak novelese
+            felhasznalok[bejelentkezettFelhasznalo].veresegSzam++;
+
+            document.getElementById("veresegek").textContent =
+                "Veresegek szama: " +
+                felhasznalok[bejelentkezettFelhasznalo].veresegSzam;
+
+        }
+
     }
-    else if (
-        (elem == "ko" && gepValasztas == "ollo") ||
-        (elem == "papir" && gepValasztas == "ko") ||
-        (elem == "ollo" && gepValasztas == "papir")
-    ) {
-        eredmeny = "Nyertél!";
-    }
-    else {
-        eredmeny = "Vesztettél!";
-    }
+    catch (hiba) {
 
-    document.getElementById("eredmeny").textContent = eredmeny;
+        document.getElementById("eredmeny").textContent = hiba;
 
-    // Pontok növelése
-    if (eredmeny == "Nyertél!") {
-        jatekosPont++;
-        document.getElementById("tePontod").textContent = jatekosPont;
-    }
-    else if (eredmeny == "Vesztettél!") {
-        gepPont++;
-        document.getElementById("gepPontja").textContent = gepPont;
-    }
-
-    // Megnezük ki nyert
-    if (jatekosPont == 10) {
-        document.getElementById("vegsoEredmeny").textContent =
-            "Gratulálok " + jatekosNev + "! Megnyerted a játékot!";
-    }
-    else if (gepPont == 10) {
-        document.getElementById("vegsoEredmeny").textContent =
-            "A gép nyert!";
     }
 }
 
 
-// ujrakezdes
+// Ujrakezdes
 function ujrakezdes() {
 
-    document.getElementById("tePontod").textContent = 0;
-    document.getElementById("gepPontja").textContent = 0;
+    try {
 
-    document.getElementById("eredmeny").textContent = "";
-    document.getElementById("vegsoEredmeny").textContent = "";
+        document.getElementById("tePontod").textContent = 0;
+        document.getElementById("gepPontja").textContent = 0;
 
-    document.getElementById("gepValasztasKep").src =
-        "/fotok/ko.png";
+        document.getElementById("eredmeny").textContent = "";
+        document.getElementById("vegsoEredmeny").textContent = "";
 
-    // Kijeloolések törlése
-    document.querySelectorAll(".jatekos-valasztas").forEach(kep => {
-        kep.classList.remove("kivalasztott");
-    });
+        document.getElementById("gepValasztasKep").src =
+            "/fotok/ko.png";
+
+        // Kijelolesek torlese
+        let kepek = document.getElementsByClassName("jatekos-valasztas");
+
+        for (let i = 0; i < kepek.length; i++) {
+            kepek[i].classList.remove("kivalasztott");
+        }
+
+    }
+    catch (hiba) {
+
+        document.getElementById("eredmeny").textContent =
+            "Hiba tortent az ujrakezdes kozben!";
+
+    }
 }
