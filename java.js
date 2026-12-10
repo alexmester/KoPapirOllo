@@ -13,71 +13,7 @@ let jatekosNev = "";
 let bejelentkezettFelhasznalo = 0;
 
 
-// Regisztracio
-function regisztracio() {
 
-    try {
-
-        let nev = document.getElementById("jatekosNev").value;
-        let email = document.getElementById("email").value;
-
-        document.getElementById("hibaUzenet").textContent = "";
-        document.getElementById("hibaUzenet").style.color = "red";
-
-        // Nev ellenorzese
-        if (nev.length < 4 || nev.length > 20) {
-            throw "A nev 4-20 karakter legyen!";
-        }
-
-        if (!/^[a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ]+$/.test(nev)) {
-            throw "A nev csak betuket tartalmazhat!";
-        }
-
-        // Email ellenorzese
-        if (!email.includes("@") || !email.includes(".")) {
-            throw "Hibas email cim!";
-        }
-
-        let foglalt = false;
-
-        // Megnezzuk, hogy foglalt-e a nev vagy az email
-        for (let i = 0; i < felhasznalok.length; i++) {
-
-            if (felhasznalok[i].nev == nev ||
-                felhasznalok[i].email == email) {
-
-                foglalt = true;
-
-            }
-        }
-
-        if (foglalt == true) {
-            throw "Ez a nev vagy email mar foglalt!";
-        }
-
-        // Uj felhasznalo hozzaadasa
-        felhasznalok.push({
-            nev: nev,
-            email: email,
-            nyeresSzam: 0,
-            veresegSzam:0,
-            
-        });
-
-        document.getElementById("hibaUzenet").style.color = "green";
-
-        document.getElementById("hibaUzenet").textContent =
-            "Sikeres regisztracio! Most mar bejelentkezhetsz.";
-
-    }
-    catch (hiba) {
-
-        document.getElementById("hibaUzenet").style.color = "red";
-
-        document.getElementById("hibaUzenet").textContent = hiba;
-
-    }
-}
 
 
 // Bejelentkezes
