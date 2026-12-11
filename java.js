@@ -7,7 +7,7 @@ let felhasznalok = [
         nyeresSzam: 0,
         veresegSzam: 0
     }
-];
+];  
 
 let jatekosNev = "";
 let bejelentkezettFelhasznalo = 0;
